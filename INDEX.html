@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velociraptor Atletismo</title>
+  
+  <!-- Tipografía moderna y limpia -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body { 
+      font-family: 'Archivo', sans-serif; 
+      text-align: center; 
+      /* Fondo espacial profundo inspirado en tu imagen */
+      background: radial-gradient(circle at center, #162a45 0%, #0d1625 100%); 
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Partículas brillantes animadas de fondo (Efecto polvo de estrellas cian) */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: 
+        radial-gradient(circle, #00f2ff 1px, transparent 1px),
+        radial-gradient(circle, #00f2ff 1.5px, transparent 1.5px);
+      background-size: 150px 150px, 200px 200px;
+      background-position: 0 0, 50px 50px;
+      opacity: 0.25;
+      animation: ambientGlow 8s linear infinite;
+      z-index: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 380px;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+      animation: fadeIn 1.2s ease-out;
+    }
+
+    /* Contenedor de la foto con el anillo de neón cian brillante */
+    .profile-container {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 25px auto;
+    }
+
+    /* El anillo de neón que parpadea suavemente */
+    .profile-container::before {
+      content: "";
+      position: absolute;
+      top: -4px; left: -4px; right: -4px; bottom: -4px;
+      border-radius: 50%;
+      border: 2px solid #00f2ff;
+      box-shadow: 0 0 15px #00f2ff, inset 0 0 10px #00f2ff;
+      animation: neonPulse 2s ease-in-out infinite alternate;
+      z-index: 2;
+      pointer-events: none; /* Para que deje tocar la imagen abajo */
+    }
+
+    /* La imagen circular con tu velociraptor perfectamente centrado y animado */
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      /* Usamos 'cover' para rellenar todo el círculo y ocultar los bordes negros */
+      background: url('LOGO.png.png') center center / cover no-repeat;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      position: relative;
+      z-index: 1;
+      /* Animación de respiración constante activa desde el inicio */
+      animation: dinoBreath 4s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+
+    /* Efecto interactivo: ¡Cuando lo presionas o pasas el mouse, simula un rugido! */
+    .profile-img:hover, .profile-img:active {
+      animation: dinoRoar 0.4s ease-in-out infinite alternate;
+      cursor: pointer;
+    }
+
+    h1 { 
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 25px;
+      letter-spacing: 1.5px;
+      color: #e2e8f0;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .subtitle {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: #94a3b8;
+      margin-bottom: 30px;
+    }
+
+    .links-container {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    /* Botones oscuros estilo cristal con el borde cian brillante de tu imagen */
+    a { 
+      display: block; 
+      padding: 16px; 
+      background: rgba(13, 22, 37, 0.85); 
+      color: white; 
+      text-decoration: underline; 
+      text-underline-offset: 5px;
+      border-radius: 50px; 
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      border: 1px solid rgba(0, 242, 255, 0.4);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      animation: slideUp 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+    }
+
+    a:nth-child(1) { animation-delay: 0.3s; }
+    a:nth-child(2) { animation-delay: 0.5s; }
+
+    /* Animación interactiva al pasar el mouse o tocar la pantalla */
+    a:hover { 
+      border-color: #00f2ff;
+      transform: translateY(-4px);
+      box-shadow: 0 0 20px rgba(0, 242, 255, 0.6), inset 0 0 10px rgba(0, 242, 255, 0.2);
+      background: rgba(22, 42, 69, 0.9);
+    }
+
+    /* Nombre de usuario al fondo */
+    .username {
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    /* --- ANIMACIONES --- */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes neonPulse {
+      from {
+        box-shadow: 0 0 10px rgba(0, 242, 255, 0.5), inset 0 0 5px rgba(0, 242, 255, 0.3);
+      }
+      to {
+        box-shadow: 0 0 22px #00f2ff, inset 0 0 12px #00f2ff;
+      }
+    }
+
+    @keyframes ambientGlow {
+      from { background-position: 0 0, 50px 50px; }
+      to { background-position: 150px 150px, 250px 250px; }
+    }
+
+    /* Animación de vida: Simula respiración y balanceo en su lugar */
+    @keyframes dinoBreath {
+      0% {
+        transform: scale(1) rotate(0deg);
+      }
+      50% {
+        transform: scale(1.04) rotate(2deg); /* Se agranda un poco y gira levemente */
+      }
+      100% {
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    /* Animación de rugido rápido cuando interactúas con él */
+    @keyframes dinoRoar {
+      0% { transform: scale(1.05) translate(1px, 1px) rotate(0deg); }
+      10% { transform: scale(1.05) translate(-1px, -2px) rotate(-1deg); }
+      20% { transform: scale(1.05) translate(-3px, 0px) rotate(1deg); }
+      30% { transform: scale(1.05) translate(0px, 2px) rotate(0deg); }
+      40% { transform: scale(1.05) translate(1px, -1px) rotate(1deg); }
+      50% { transform: scale(1.05) translate(-1px, 2px) rotate(-1deg); }
+      60% { transform: scale(1.05) translate(-3px, 1px) rotate(0deg); }
+      70% { transform: scale(1.05) translate(2px, 1px) rotate(-1deg); }
+      80% { transform: scale(1.05) translate(-1px, -1px) rotate(1deg); }
+      90% { transform: scale(1.05) translate(2px, 2px) rotate(0deg); }
+      100% { transform: scale(1.05) translate(1px, -2px) rotate(-1deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="profile-container">
+      <div class="profile-img"></div>
+    </div>
+    
+    <h1>VELOCIRAPTOR<br>ATLETISMO</h1>
+    
+    <p class="subtitle">VE TODAS LAS FOTOS AQUÍ:</p>
+    
+    <div class="links-container">
+      <a href="https://www.instagram.com/velociraptor_atletismo_dgo?igsh=dGVjOHpjZnh5Nmpv" target="_blank">INSTAGRAM</a>
+      <a href="https://www.facebook.com/share/1D38CzErwS/" target="_blank">FACEBOOK</a>
+    </div>
+
+    <p class="username">@VELOCIRAPTOR_ATLETISMO_DGO</p>
+  </div>
+
+</body>
+</html>
